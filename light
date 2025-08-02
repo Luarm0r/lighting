@@ -1,0 +1,14 @@
+local lighting = game:GetService("Lighting")
+local saturationEffect = lighting:FindFirstChild("SaturationEffect")
+
+if not saturationEffect then
+    saturationEffect = Instance.new("ColorCorrectionEffect")
+    saturationEffect.Name = "SaturationEffect"
+    saturationEffect.Parent = lighting
+end
+
+saturationEffect.Saturation = 2
+
+lighting.FogStart = 100000
+lighting.FogEnd = 100001
+lighting.FogColor = Color3.new(1, 1, 1)
